@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Office Fit-Out Cost Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>UK Office Fit-Out Cost Matrix</h1>
+            <p class="subtitle">Construction Cost Visualization Tool</p>
+        </div>
+    </header>
+
+    <nav class="controls">
+        <div class="control-group">
+            <label for="region-select">Region:</label>
+            <select id="region-select">
+                <option value="all">All Regions</option>
+                <option value="london-city">London (City)</option>
+                <option value="london-west-end">London (West End)</option>
+                <option value="south-east">South East</option>
+                <option value="south-west">South West</option>
+                <option value="midlands">Midlands</option>
+                <option value="north-west">North West</option>
+                <option value="north-east">North East</option>
+                <option value="scotland">Scotland</option>
+                <option value="wales">Wales</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="fitout-type">Fit-Out Type:</label>
+            <select id="fitout-type">
+                <option value="all">All Types</option>
+                <option value="cat-a">CAT A</option>
+                <option value="cat-a-plus">CAT A+</option>
+                <option value="cat-b">CAT B</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="quality-level">Quality Level:</label>
+            <select id="quality-level">
+                <option value="all">All Levels</option>
+                <option value="basic">Basic</option>
+                <option value="standard">Standard</option>
+                <option value="premium">Premium</option>
+                <option value="high-end">High-End</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="area-size">Area (sq ft):</label>
+            <input type="number" id="area-size" value="10000" min="1000" step="1000">
+        </div>
+        <button id="calculate-btn" class="btn-primary">Calculate Costs</button>
+    </nav>
+
+    <main>
+        <section class="dashboard-grid">
+            <!-- Cost Summary Cards -->
+            <div class="card summary-card">
+                <h3>Estimated Total Cost</h3>
+                <div class="big-number" id="total-cost">£0</div>
+                <p class="cost-note">Based on selected parameters</p>
+            </div>
+            <div class="card summary-card">
+                <h3>Cost per Sq Ft</h3>
+                <div class="big-number" id="cost-per-sqft">£0</div>
+                <p class="cost-note">Average rate</p>
+            </div>
+            <div class="card summary-card">
+                <h3>Regional Index</h3>
+                <div class="big-number" id="regional-index">1.00</div>
+                <p class="cost-note">vs UK average</p>
+            </div>
+
+            <!-- Cost Matrix Heatmap -->
+            <div class="card wide-card">
+                <h3>Cost Matrix: Region vs Quality</h3>
+                <div class="matrix-container" id="cost-matrix"></div>
+                <div class="matrix-legend">
+                    <span class="legend-item"><span class="legend-color low"></span>Lower Cost</span>
+                    <span class="legend-item"><span class="legend-color medium"></span>Medium Cost</span>
+                    <span class="legend-item"><span class="legend-color high"></span>Higher Cost</span>
+                </div>
+            </div>
+
+            <!-- Cost Breakdown Chart -->
+            <div class="card">
+                <h3>Cost Breakdown by Element</h3>
+                <canvas id="breakdown-chart"></canvas>
+            </div>
+
+            <!-- Regional Comparison Chart -->
+            <div class="card">
+                <h3>Regional Cost Comparison</h3>
+                <canvas id="regional-chart"></canvas>
+            </div>
+
+            <!-- Fit-Out Type Comparison -->
+            <div class="card">
+                <h3>Fit-Out Type Comparison</h3>
+                <canvas id="fitout-chart"></canvas>
+            </div>
+
+            <!-- Cost Range Chart -->
+            <div class="card">
+                <h3>Cost Range by Quality Level</h3>
+                <canvas id="range-chart"></canvas>
+            </div>
+
+            <!-- Detailed Cost Table -->
+            <div class="card full-width-card">
+                <h3>Detailed Cost Matrix (£ per sq ft)</h3>
+                <div class="table-container">
+                    <table id="cost-table">
+                        <thead>
+                            <tr>
+                                <th>Region</th>
+                                <th>CAT A Basic</th>
+                                <th>CAT A Standard</th>
+                                <th>CAT A Premium</th>
+                                <th>CAT B Basic</th>
+                                <th>CAT B Standard</th>
+                                <th>CAT B Premium</th>
+                                <th>CAT B High-End</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cost-table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Cost Elements Breakdown -->
+            <div class="card full-width-card">
+                <h3>Cost Elements Breakdown</h3>
+                <div class="elements-grid" id="elements-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>UK Office Fit-Out Cost Visualizer | Data based on 2024 UK market rates | For indicative purposes only</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
